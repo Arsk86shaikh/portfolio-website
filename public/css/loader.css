@@ -1,0 +1,63 @@
+
+
+/* Loader Container */
+.loader {
+    text-align: center;
+    animation: fadeOut 1.5s ease-out 2s forwards;
+}
+
+/* Logo Animation */
+.logo svg {
+    width: 64px;
+    height: 64px;
+    animation: bounceAndSlide 2s infinite ease-in-out;
+}
+
+/* Text Animation */
+.loader-text h1 {
+    font-size: 2rem;
+    color: #000;
+    margin-top: 1rem;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out 0.5s forwards;
+}
+
+.loader-text h1 span {
+    color: #777;
+    font-style: italic;
+}
+
+/* Bounce and Slide Animation for Logo (Left, Right, Up, Down) */
+@keyframes bounceAndSlide {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(20px, -10px); /* Move Right and Up */
+    }
+    50% {
+        transform: translate(-20px, 10px); /* Move Left and Down */
+    }
+    75% {
+        transform: translate(20px, 10px); /* Move Right and Down */
+    }
+    100% {
+        transform: translate(-20px, -10px); /* Move Left and Up */
+    }
+}
+
+/* Fade In Animation for Text */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade Out Animation for Loader */
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

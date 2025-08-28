@@ -1,0 +1,1862 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  .header {
+    background-color: #f4f4f4;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+  
+  /* Add a signature font style to the logo */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #6c63ff;
+    font-family: 'Dancing Script', cursive; /* Signature-style font */
+  }
+  
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+  
+  .nav-links li a {
+    text-decoration: none;
+    color: #00796b;
+    font: 19px / 23px Montserrat, sans-serif;
+    transition: color 0.3s ease, transform 0.3s ease; /* Adding transition for color and transform */
+}
+
+.nav-links li a:hover {
+    color: #6c63ff;
+    transform: scale(1.1); /* Slightly scale the element on hover */
+}
+
+  
+  .btn {
+    display: flex;
+    align-items: center;
+    background-color: #6c63ff;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn i {
+    margin-right: 0.5rem;
+  }
+  
+  .btn:hover {
+    background-color: #5846c7;
+    color: black;
+  }
+  
+  /* Dark Mode Styles */
+  body.dark-mode {
+    background-color: #171c28; /* Dark background */
+    color: #fff;
+  }
+
+  body.dark-mode .hero {
+    background-color: #171c28;
+    color: #fff;
+  }
+
+  body.dark-mode .header {
+    background-color: #171c28;
+  }
+
+  body.dark-mode .nav-links a {
+    color: #00796b;
+  }
+
+  body.dark-mode .btn .view-all-btn {
+    background: #3d4040;
+  }
+
+  body.dark-mode .btn .view-all-btn  :hover {
+    background: #afb3b2;
+  }
+
+  body.dark-mode .sidebar {
+    background-color: #444;
+    
+  }
+
+  body.dark-mode .nav-links li a .sidebar :hover {
+    color: #5846c7;
+
+  }
+
+  body.dark-mode .hero h1{
+    color: wheat; /* Light color text */
+   
+  }
+
+  body.dark-mode .hamburger {
+    background-color: white;
+
+  }
+
+ 
+
+  /* Additional adjustments for dark theme animation */
+  body.dark-mode #myLottiePlayer {
+    filter: brightness(2) invert(2); /* Inverts colors to simulate dark white theme */
+  }
+
+  .mode-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px; /* Adjust size as needed */
+    height: 50px; /* Adjust size as needed */
+    background-color: #6c63ff; /* Background color */
+    border-radius: 50%; /* Make it round */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: add shadow for a floating effect */
+}
+
+.mode-toggle:hover {
+    background-color: #5846c7; /* Darken background on hover */
+    transform: scale(1.1); /* Slightly increase size on hover */
+}
+
+.mode-toggle i {
+    color: white;
+    font-size: 1.5rem; /* Adjust icon size */
+    transition: transform 0.3s ease;
+}
+
+/* Optional: Rotate icon for dark mode toggle */
+body.dark-mode .mode-toggle i {
+    transform: rotate(180deg); /* Rotate moon icon in dark mode */
+}
+
+
+  /* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -270px;
+    width: 225px;
+    height: 100%;
+    background-color: #f4f4f4;
+    color: #727272; /* White text for contrast */
+    transition: left 0.3s ease;
+    z-index: 2000;
+    padding: 1rem;
+    display: none; /* Hidden by default */
+}
+.sidebar .btn{
+  color: #fff;
+}
+.sidebar.active {
+    left: 0; /* Slide into view */
+    display: block; /* Make sidebar visible */
+}
+
+.sidebar ul {
+    list-style: none; /* Remove default list styling */
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin: 1rem 0; /* Space between items */
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #00796b;
+    font-size: 1rem;
+   
+    display: block; /* Block display for click area */
+    transition: color 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+    color: #5846c7;
+}
+
+ .sidebar .btn:hover {
+    background-color: #5846c7;
+    color: black;
+  }
+/* Download Button in Sidebar */
+.sidebar ul li .btn-download {
+    display: flex;
+    align-items: center;
+    background-color: #6c63ff; /* Distinct button color (blue-violet) */
+    color: #fff; /* White text */
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent; /* No border by default */
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    margin-top: 1rem; /* Add spacing for positioning */
+}
+
+.sidebar ul li .btn-download i {
+    margin-right: 0.5rem; /* Space between icon and text */
+}
+
+.sidebar ul li .btn-download:hover {
+    background-color: #5b55e3; /* Darker hover effect */
+    border-color: #fff; /* Add border on hover */
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+    z-index: 1500;
+    display: none; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block; /* Show overlay when sidebar is active */
+    opacity: 1; /* Fade in effect */
+}
+
+/* Responsive Design for Sidebar */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        display: block; /* Sidebar visible on mobile by default */
+    }
+}
+
+.loader-text  {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.wave-emoji {
+  animation-duration: 1.8s;
+  animation-iteration-count: infinite;
+  animation-name: wave;
+  display: inline-block;
+  transform-origin: 70% 70%;
+} 
+@keyframes wave{
+0% {
+  transform: rotate(0deg);
+}
+10% {
+  transform: rotate(-10deg);
+}
+20% {
+  transform: rotate(12deg);
+}
+30% {
+  transform: rotate(-10deg);
+}
+40% {
+  transform: rotate(9deg);
+}
+50% {
+  transform: rotate(0deg);
+}
+100% {
+  transform: rotate(0deg);
+}
+}
+
+
+
+/* Make the SVG container responsive */
+.svg-container {
+  max-width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Make the SVG responsive */
+.animated-svg {
+  width: 100%;
+  height: auto;
+  max-width: 500px; /* You can adjust this to fit your design */
+}
+
+/* Ensure the content inside the SVG scales properly */
+#human,
+#arrow,
+#target,
+#clouds {
+  transform-origin: center center;
+}
+
+/* Responsive adjustments for smaller screen sizes */
+@media screen and (max-width: 768px) {
+  .animated-svg {
+      width: 80%;
+  }
+
+  #human {
+      transform: translate(60px, 0); /* Adjust the human figure's position */
+  }
+
+  #arrow {
+      transform: scale(0.8);
+  }
+
+  #target circle {
+      stroke-width: 2;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .animated-svg {
+      width: 90%;
+  }
+
+  #human {
+      transform: translate(40px, 0); /* Further adjust the position */
+  }
+
+  #arrow {
+      transform: scale(0.7);
+  }
+
+  #target circle {
+      stroke-width: 1.5;
+  }
+
+  /* Adjust for better fitting on smaller screens */
+  #clouds ellipse {
+      rx: 30;
+      ry: 15;
+  }
+}
+
+
+/* General styles for hero section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: #f0f0f0;
+  color: white;
+  min-height: 100vh;
+}
+
+/* Text styles */
+.hero h1 {
+  
+  margin-bottom: 3rem;
+  margin-right: -100px;
+  font-weight: bold;
+  color: #000 ;
+  font-size: 50px;
+  text-align:left; /* Justifies the text for proper alignment */
+  line-height: 1.1;
+}
+
+.hero p {
+  font-size: 30px; /* Maintains large font size for hero section */
+  margin-bottom: 2rem; /* Adds consistent bottom margin */
+  color: #868e96; /* Sets the text color */
+  text-align:left; /* Justifies the text for proper alignment */
+  line-height: 1.6; /* Improves readability by increasing line spacing */
+} 
+
+
+/* Blinking Cursor Animation */
+@keyframes blink {
+  from, to {
+    border-color: transparent; /* Makes the cursor disappear */
+  }
+  50% {
+    border-color: black; /* Makes the cursor visible */
+  }
+}
+
+
+
+
+/* Button styles */
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap; /* Ensures buttons wrap on smaller screens */
+}
+
+.btn-primary, .btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  width: 100%; /* Makes buttons full-width on small screens */
+  text-align: center; /* Centers text on buttons */
+}
+
+.btn-primary {
+  background-color: #800080; /* Purple color */
+}
+
+.btn-primary:hover {
+  background-color: #9b30b6; /* Lighter purple on hover */
+}
+
+.btn {
+  background-color: transparent;
+  border: 2px solid white;
+}
+
+.btn:hover {
+  background-color: white;
+  color: #2575fc;
+}
+
+
+/* Loader Styles */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f9f9f9;
+  z-index: 9999;
+  padding: 0;
+  margin: 0;
+}
+
+.loader .logo {
+  margin-bottom: 20px;
+}
+
+.loader-text h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: #333;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+      transform: rotate(0deg);
+  }
+  100% {
+      transform: rotate(360deg);
+  }
+}
+
+
+/* Intro Container Layout */
+.intro-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  margin-top: -50px;
+  box-sizing: border-box;
+}
+
+.text-container {
+  flex: 1;
+  max-width: 50%;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.svg-container {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* Container for Social Media Buttons */
+.social-media-div {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+/* Individual Button Styling */
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.2rem;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #333;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.icon-button i {
+  font-size: 2rem;
+}
+
+.icon-button span {
+  font-size: 0.8rem;
+  margin-top: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover Effects */
+.icon-button:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+  background-color: #555;
+}
+
+.icon-button:hover span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Colors for Each Platform */
+.icon-button.github {
+  background-color: #333;
+}
+
+.icon-button.email {
+  background-color: #ea4335;
+}
+
+.icon-button.linkedin {
+  background-color: #0077b5;
+}
+
+.icon-button.leetcode {
+  background-color: #8d8c8a;
+}
+
+.icon-button.gfg {
+  background-color: #565656;
+}
+
+/* Button group container */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 1rem; /* Space between buttons */
+  justify-content: center; /* Center buttons */
+  margin: 2rem auto; /* Center the group on the page */
+}
+
+/* Common Button Styles */
+.btn {
+  background-color: #6c63ff; /* Default button color */
+  color: white; /* Text color */
+  padding: 1rem 2rem; /* Button padding */
+  font-size: 1rem; /* Font size */
+  border-radius: 25px; /* Rounded corners */
+  border: none; /* Remove borders */
+  cursor: pointer; /* Pointer cursor on hover */
+  text-align: center; /* Center the text */
+  text-decoration: none; /* Remove underline */
+  transition: all 0.3s ease; /* Smooth transition for hover/active states */
+  width: auto; /* Buttons will take their natural width */
+  min-width: 150px; /* Minimum width for buttons */
+}
+
+/* Button Hover Effect */
+.btn:hover {
+  background-color: #5846c7; /* Darker shade on hover */
+  transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* Button Active Effect */
+.btn:active {
+  transform: scale(0.95); /* Shrinks slightly on click */
+}
+
+/* Button Animation */
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.btn:hover {
+  animation: bounce 0.3s ease-in-out; /* Bounce effect on hover */
+}
+
+/* Primary Button */
+.btn-primary {
+  background-color: #800080; /* Purple color */
+}
+
+.btn-primary:hover {
+  background-color: #9b30b6; /* Lighter purple on hover */
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: #6c757d; /* Gray color */
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268; /* Darker gray on hover */
+}
+
+/* Success Button */
+.btn-success {
+  background-color: #28a745; /* Green color */
+}
+
+.btn-success:hover {
+  background-color: #218838; /* Darker green on hover */
+}
+
+/* Responsive Layout for Mobile */
+@media (max-width: 768px) {
+  /* Intro Container Adjustments */
+  .intro-container {
+      flex-direction: column; /* Stack content vertically */
+      justify-content: center; /* Center the items vertically */
+      align-items: center; /* Center the items horizontally */
+      height: auto; /* Let the container height adjust automatically */
+      padding: 2.5rem; /* Adjust padding for mobile */
+  }
+
+  /* Text and SVG Containers Adjustments */
+  .text-container,
+  .svg-container {
+      max-width: 100%; /* Ensure content takes full width */
+      padding: 1rem; /* Adjust padding */
+      text-align: center; /* Center-align text */
+  }
+
+  .text-container {
+      margin-bottom: 1.5rem; /* Space below text container */
+  }
+
+  /* Loader Adjustments */
+  .loader {
+      padding: 1rem; /* Adjust loader padding for mobile */
+  }
+
+  /* Social Media Icon Button Adjustments */
+  .social-media-div {
+      gap: 1rem; /* Space between icons */
+  }
+
+  .icon-button {
+      width: 60px; /* Make buttons larger for touch */
+      height: 60px;
+      font-size: 1rem; /* Adjust font size */
+  }
+
+  .icon-button i {
+      font-size: 1.6rem; /* Make icon larger */
+  }
+
+  .icon-button span {
+      font-size: 0.7rem; /* Adjust text size under icons */
+  }
+
+  /* Button Group Adjustments */
+  .btn-group {
+      flex-direction: column; /* Stack buttons vertically */
+      width: 100%; /* Make the button group take full width */
+  }
+
+  .btn-primary,
+  .btn {
+      width: 100%; /* Make each button take up the full width */
+      margin-bottom: 1rem; /* Space between buttons */
+  }
+}
+
+
+
+  /* Sidebar Overlay */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1500;
+    display: none;
+    transition: opacity 0.3s ease;
+  }
+  
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+  
+  /* Hamburger Menu */
+  .hamburger {
+    display: none; /* Hidden on desktop */
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  /* Responsive Design */
+  @media screen and (max-width: 768px) {
+    .nav-links {
+      display: none; /* Hide nav links on mobile */
+    }
+  
+    .btn {
+      display: none; /* Hide resume button on mobile */
+    }
+  
+    .hamburger {
+      display: block; /* Show hamburger on mobile */
+      color: #333;
+    }
+  
+    .sidebar {
+      display: block; /* Sidebar only visible on mobile */
+    }
+  }
+
+  .skills-text-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 90%;
+    margin: 2rem auto;
+  }
+  
+  /* Left side (Animation) */
+  .left-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Right side (Content) */
+  .right-side {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+  
+  /* Heading Styles */
+  .skills-heading{
+    font-size: 5.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  /* Subtitle Styles */
+  .subTitle.skills-text-subtitle {
+    font-size: 1.2rem;
+    color: #868e96; /* Sets the text color */
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  
+  /* Main Skills Section */
+  .software-skills-main-div {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .dev-icons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  /* Individual Skill Card */
+  .software-skill-inline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.2rem;
+    background:none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .software-skill-inline:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(to bottom right, #f3f3f3, #eaeaea); /* Subtle gradient for background */
+  }
+  
+  /* Skill Icon */
+  .software-skill-inline i {
+    font-size: 2.5rem;
+    color: #444; /* Original icon color, now inheriting from parent color */
+    transition: transform 0.3s ease, color 0.3s ease; /* Added color transition */
+  }
+  
+  .software-skill-inline:hover i {
+    transform: scale(1.2); /* Slight zoom on hover */
+    color: #4facfe; /* Change icon color on hover */
+  }
+  
+  /* Skill Name */
+  .software-skill-inline p {
+    font-size: 1rem;
+    color: #444;
+    margin: 0;
+    font-weight: 600;
+    transition: color 0.3s ease; /* Added color transition */
+  }
+  
+  .software-skill-inline:hover p {
+    color: #4facfe; /* Change text color on hover */
+  }
+  
+  /* Highlight Icons */
+  .subTitle.skills-text {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+  }
+  
+  .subTitle.skills-text img {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  /* Hover Effect for Icon and Text */
+  .subTitle.skills-text:hover {
+    color: #4facfe; /* Change text color on hover */
+  }
+  
+  .subTitle.skills-text:hover img {
+    transform: scale(1.1); /* Slight zoom on hover */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2); /* Enhanced shadow effect */
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .skills-text-div {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    .skills-heading {
+      font-size: 2rem;
+    }
+  
+    .subTitle.skills-text-subtitle {
+      font-size: 1rem;
+    }
+  
+    .software-skill-inline {
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+  
+    .software-skill-inline i {
+      font-size: 2rem;
+    }
+  
+    .left-side {
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .skills-text-div {
+      padding: 1.5rem;
+    }
+  
+    .skills-heading {
+      font-size: 1.8rem;
+    }
+  
+    .subTitle.skills-text-subtitle {
+      font-size: 0.9rem;
+    }
+  }
+  /* General Wrapper Styling */
+.proficiency-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 50px;
+  padding: 20px;
+}
+
+.left-side,
+.right-side {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Proficiency Section */
+.proficiency-section {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  padding: 0 15px;
+}
+
+.proficiency-section h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #0c0c0c;
+}
+
+/* Category */
+.category {
+  margin-bottom: 40px;
+}
+
+.category h2 {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+  margin-bottom: 15px;
+  color: #57acf7;
+  text-align: left;
+}
+
+/* Tube-like Proficiency Bar */
+.tube-bar {
+  position: relative;
+  background: #444;
+  border-radius: 25px;
+  overflow: hidden;
+  height: 20px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.tube-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
+  width: var(--fill-width);
+  transition: width 1.5s ease-in-out;
+}
+
+.percentage {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  color: #fff;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  line-height: 20px;
+  font-weight: bold;
+}
+/* Specific colors for each icon */
+.html5 { color: #e34f26; }
+.css3 { color: #1572B6; }
+.javascript { color: #f7df1e; }
+.ejs { color: #a91e50; } /* Custom EJS color */
+.tailwindcss { color: #38bdf8; }
+.reactjs { color: #61dafb; }
+.nodejs { color: #3c873a; }
+.expressjs { color: #000000; }
+.npm { color: #cb3837; }
+.postgresql { color: #336791; }
+.python { color: #3776ab; }
+.c { color: #00599C; }
+.vercel { color: #000000; }
+
+/* Skill Bar */
+.skill {
+  margin-bottom: 20px;
+  color: #17aeff;
+}
+
+/* Frontend Icons */
+.fa-html5 {
+  color: #e44d26;
+}
+
+.fa-css3-alt {
+  color: #264de4;
+}
+
+.fa-js {
+  color: #f0db4f;
+}
+
+.fa-react {
+  color: #61DBFB;
+}
+
+.fa-paint-brush {
+  color: #38bdf8; /* Tailwind-like light blue */
+}
+
+/* Backend Icons */
+.fa-node-js {
+  color: #3c873a;
+}
+
+.fa-server {
+  color: #555;
+}
+
+.fa-code {
+  color: #6c757d; /* Neutral gray (used for Next.js & C++) */
+}
+
+/* Database */
+.fa-database {
+  color: #336791; /* PostgreSQL blue */
+}
+
+/* Programming */
+.fa-python {
+  color: #306998;
+}
+
+.fa-code {
+  color: #00599C; /* For C++, slightly customized */
+}
+
+.skill span {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  display: block;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.bar {
+  background-color: #444;
+  border-radius: 25px;
+  overflow: hidden;
+  height: 15px;
+  position: relative;
+}
+
+.level {
+  height: 100%;
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
+  transition: width 1.5s ease-in-out;
+}
+
+/* Lottie Player */
+.lottie-player {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+/* Education Section */
+.education-section {
+  margin: 0 auto; /* Center the section horizontally */
+  max-width: 1300px; /* Restrict the width for better readability */
+  text-align: left; /* Ensure all text is aligned to the left */
+  
+}
+.education-section h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #0c0c0c;
+  text-align: left;
+}
+
+.education-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  position: relative; /* Needed for the pseudo-element positioning */
+  padding-bottom: 20px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.education-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; /* Align the pseudo-element at the bottom */
+  left: 0;
+  width: 0%; /* Start with no width */
+  height: 2px; /* Set the height of the border */
+  background-color: #007bff; /* Change this to your desired color */
+  transition: width 0.4s ease-in-out; /* Smooth transition */
+}
+
+.education-item:hover::after {
+  width: 100%; /* Expand the width on hover */
+}
+
+.education-item img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-right: 20px;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.education-content {
+  flex: 1;
+  text-align: left;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.education-content h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #868e96; /* Sets the text color */
+  font-weight: bold;
+}
+
+.education-content h3 {
+  margin: 5px 0;
+  font-size: 1.1rem;
+  color: #555;
+  font-style: italic;
+}
+
+.education-content p {
+  margin: 5px 0;
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* Responsive Styling */
+@media screen and (max-width: 768px) {
+  .proficiency-wrapper {
+      gap: 20px;
+  }
+
+  .proficiency-section h1 {
+      margin-bottom: 20px;
+  }
+
+  .category {
+      margin-bottom: 30px;
+  }
+
+  .bar,
+  .tube-bar {
+      height: 12px;
+  }
+
+  .percentage {
+      right: 8px;
+      font-size: 0.8rem;
+  }
+
+  .lottie-player {
+      width: 90%;
+  }
+
+  .education-item {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+  }
+
+  .education-item img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 10px;
+  }
+
+  .education-content h2,
+  .education-content h3,
+  .education-content p {
+      font-size: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .proficiency-wrapper {
+      padding: 15px;
+  }
+
+  .proficiency-section h1 {
+      font-size: 1.8rem;
+  }
+
+  .category h2 {
+      font-size: 1.2rem;
+  }
+
+  .skill span {
+      font-size: 0.9rem;
+  }
+
+  .bar,
+  .tube-bar {
+      height: 10px;
+  }
+
+  .percentage {
+      font-size: 0.7rem;
+  }
+
+  .lottie-player {
+      width: 80%;
+  }
+}
+
+.achievements {
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1300px;
+  text-align: left;
+}
+
+.achievements h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #0c0c0c;
+  text-align: left;
+}
+
+.achievements .subtitle {
+  font-size: 16px;
+  color: #868e96;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-align: left;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.achievement-list {
+  display: grid; /* Switch to grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Dynamic card sizing */
+  gap: 20px;
+  justify-content: center; /* Center the cards */
+}
+
+.achievement-item {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%; /* Full width within grid column */
+  max-width: 100%; /* Ensure consistent width in grid */
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column; /* Stack children vertically */
+  justify-content: space-between; /* Space out content */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.achievement-item img {
+  width: 100%;
+  max-width: 200px; /* Reduce image size for mobile view */
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 8px; /* Add a slight radius for better visual appeal */
+}
+
+.achievement-item h3 {
+  font-size: 1.2rem;
+  color: #868e96;
+  margin-bottom: 10px;
+  word-break: break-word; /* Ensure long text wraps properly */
+}
+
+.achievement-item p {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  margin-bottom: 15px;
+  flex-grow: 1; /* Push buttons to the bottom */
+}
+
+.achievement-item .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto; /* Push buttons to the bottom */
+}
+
+.achievement-item .btn {
+  text-decoration: none;
+  background-color: #6c63ff;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.achievement-item .btn:hover {
+  background-color: #4e4ccb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .achievement-list {
+    grid-template-columns: 1fr; /* Single column on small screens */
+  }
+
+  .achievement-item {
+    padding: 15px; /* Reduce padding for smaller screens */
+  }
+
+  .achievement-item img {
+    max-width: 150px; /* Further reduce image size for smaller screens */
+  }
+
+  .achievement-item p {
+    font-size: 0.95rem; /* Slightly smaller text for better readability */
+  }
+
+  .achievement-item .btn {
+    font-size: 0.85rem; /* Adjust button font size */
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .achievement-list {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2-3 cards depending on width */
+  }
+}
+.work-experiences {
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1300px;
+  text-align: center;
+}
+
+.work-experiences h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #0c0c0c;
+}
+
+.work-experiences .subtitle {
+  font-size: 16px;
+  color: #868e96;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.work-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.work-card img {
+  width: 100%;
+  max-width: 120px; /* Consistent logo size */
+  height: auto;
+  margin: 0 auto 15px;
+}
+
+.work-card h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.work-card .company {
+  font-size: 1rem;
+  color: #6c757d;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.work-card .duration {
+  font-size: 0.9rem;
+  color: #868e96;
+  margin-bottom: 15px;
+}
+
+.work-card .description {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.work-card .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.work-card .btn {
+  text-decoration: none;
+  background-color: #6c63ff;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease;
+}
+
+.work-card .btn:hover {
+  background-color: #4e4ccb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .work-list {
+    grid-template-columns: 1fr;
+  }
+
+  .work-card {
+    padding: 15px;
+  }
+
+  .work-card img {
+    max-width: 100px;
+  }
+
+  .work-card .description {
+    font-size: 0.95rem;
+  }
+}
+.projects {
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1300px;
+  text-align: center;
+}
+
+.projects h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 30px;
+
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Grid layout with responsive columns */
+  gap: 20px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Style for each project card */
+.project-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Hover effect for project card */
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.project-card img {
+  width: 100%;
+  max-width: auto;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  color: #333; /* Dark text color for the project title */
+  margin-bottom: 10px;
+font-weight: bold;
+}
+
+.project-card p {
+  color: #555; /* Slightly lighter color for the description text */
+  font-size: 1rem;
+  line-height: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.project-card .tech-stack {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-card .tech {
+  background-color: #f1f1f1;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.875rem;
+  color: #333; /* Text color for tech stack */
+}
+
+.project-card .btn {
+  text-decoration: none;
+  background-color: #6c63ff; /* Button background color */
+  color: #fff;
+  width: auto;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease;
+}
+
+.project-card .btn:hover {
+  background-color: #4e4ccb; /* Darker color on hover */
+}
+
+/* Mobile Styles */
+@media screen and (max-width: 768px) {
+  .projects h2 {
+    font-size: 1.8rem; /* Smaller font for mobile */
+  }
+
+  .project-list {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Adjust columns for smaller screens */
+  }
+
+  .project-card {
+    padding: 15px; /* Adjust padding for mobile */
+  }
+
+  .project-card h3 {
+    font-size: 1rem; /* Adjust project title size for mobile */
+  }
+
+  .project-card p {
+    font-size: 0.875rem; /* Adjust text size for mobile */
+  }
+
+  .project-card .btn {
+    padding: 6px 10px; /* Adjust button size for mobile */
+    font-size: 0.75rem; /* Adjust button font size for mobile */
+  }
+}
+
+/* Tablet Styles */
+@media screen and (max-width: 1024px) {
+  .projects h2 {
+    font-size: 1.9rem; /* Slightly smaller font for tablets */
+  }
+
+  .project-list {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust grid layout for tablet */
+  }
+}
+
+/* Desktop Styles */
+@media screen and (min-width: 1025px) {
+  .project-list {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for desktop */
+  }
+
+  .projects h2 {
+    font-size: 2.5rem; /* Larger font for desktop */
+  }
+}
+
+/* Style for "View All Projects" Button */
+.view-all-btn {
+  text-decoration: none;
+  background-color: #6c63ff; /* Button background color */
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 5px;
+  margin-top: 30px;
+  display: inline-block;
+  width: auto; /* Auto width for the button */
+  transition: background-color 0.3s ease;
+}
+
+.view-all-btn:hover {
+  background-color: #beccdb; /* Darker color on hover */
+}
+
+.view-all-btn:focus {
+  outline: none;
+}
+/* Big Projects Section */
+.big-projects {
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1300px;
+  text-align: center;
+}
+
+.big-projects h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #0c0c0c;
+}
+
+.contribution-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Contribution Card Styles */
+.contribution-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contribution-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.contribution-card img {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.contribution-card h3 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.contribution-card p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.contribution-card .tech-stack {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.contribution-card .tech-stack span {
+  background-color: #f1f1f1;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.contribution-card .btn {
+  text-decoration: none;
+  background-color: #6c63ff;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease;
+}
+
+.contribution-card .btn:hover {
+  background-color: #4e4ccb;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 768px) {
+  .big-projects h1 {
+    font-size: 1.8rem;
+  }
+
+  .contribution-cards {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .contribution-card {
+    padding: 15px;
+  }
+
+  .contribution-card h3 {
+    font-size: 1rem;
+  }
+
+  .contribution-card p {
+    font-size: 0.875rem;
+  }
+
+  .contribution-card .btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .big-projects h1 {
+    font-size: 2rem;
+  }
+
+  .contribution-cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .contribution-cards {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on larger screens */
+  }
+
+  .big-projects h1 {
+    font-size: 2.5rem;
+  }
+}
+#topButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #333333; /* Dark button color */
+  color: white; /* White icon color */
+  border: none;
+  border-radius: 50%;
+  padding: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  display: none; /* Hide initially */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Slight shadow for better visibility */
+}
+
+#topButton:hover {
+  background-color: #444444; /* Slightly lighter color when hovered */
+}
+
+/* Change icon color on hover */
+#topButton:hover i {
+  color: #ffbb33; /* Icon color when hovered (you can change this to any color) */
+}
+
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInSlide {
+  animation: fadeInSlide 0.8s ease-out both;
+}
+
+

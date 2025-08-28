@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects</title>
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/loader.css">
+   <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body>
+    <%- include('header') %>
+  <div class="projects">
+    <h1>All Projects</h1>
+    <div class="project-list">
+      <% openSourceProjects.forEach(project => { %>
+        <div class="project-card">
+          <img src="<%= project.image %>" alt="<%= project.title %> Logo">
+          <h3><%= project.title %></h3>
+          <p><%= project.description %></p>
+              <!-- Tech Stack Badges -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <% project.techStack.forEach(tech=> { %>
+              <span class="bg-indigo-100 text-indigo-700 text-xs font-medium px-3 py-1 rounded-full">
+                <%= tech %>
+              </span>
+              <% }) %>
+          </div>
+          <a href="<%= project.link %>" class="btn">Visit Project</a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+   <!-- Loader Section -->
+   <div id="loader" class="loader">
+    <!-- Logo Section -->
+    <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-cube">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-8-4.62a2 2 0 0 0-2 0l-8 4.62A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l8 4.62a2 2 0 0 0 2 0l8-4.62A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+    </div>
+
+    <!-- Loader Text -->
+    <div class="loader-text">
+        <h1><span><</span> Ar Developer <span>/></span></h1>
+    </div>
+    
+    <!-- Spinner -->
+    <div class="spinner"></div>
+</div>
+  <!-- <footer>
+    <p>&copy; 2025 My Portfolio</p>
+  </footer> -->
+
+  <script src="/scripts.js">
+     window.addEventListener("DOMContentLoaded", function () {
+            const loader = document.getElementById("loader");
+            const mainContent = document.getElementById("home");
+    
+            // Initially show loader
+            loader.style.display = "flex";  
+    
+            // Use setTimeout to hide the loader and show the main content after 3 seconds
+            setTimeout(function () {
+                loader.style.display = "none";  // Hide loader
+                mainContent.style.display = "block";  // Show main content
+            }, 3000);  // 3-second delay to show content
+    
+            // Arrow animation and right arm wave handling
+            const arrow = document.getElementById('arrow');
+            const rightArm = document.getElementById('right-arm');
+    
+            // Start arrow animation after DOM is ready
+            arrow.classList.add('shoot');
+    
+            // After arrow animation completes, start the hand wave animation
+            arrow.addEventListener('animationend', () => {
+                rightArm.classList.add('wave');
+            });
+        });
+  </script>
+</body>
+</html>
